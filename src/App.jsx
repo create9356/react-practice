@@ -22,6 +22,10 @@ function App() {
     ))
   }
 
+  function removeItem(id) {
+    setItems(items.filter((item) => item.id !== id))
+  }
+
   const remaining = items.filter((item) => !item.done).length
 
   return (
@@ -33,10 +37,13 @@ function App() {
       </form>
       <p>残り {remaining} 件</p>
       {items.map((item) => (
-        <label key={item.id} style={{ display: 'block' }}>
-          <input type="checkbox" checked={item.done} onChange={() => toggle(item.id)} />
-          {item.name}
-        </label>
+        <div key={item.id}>
+          <label>
+            <input type="checkbox" checked={item.done} onChange={() => toggle(item.id)} />
+            {item.name}
+          </label>
+          <button onClick={() => removeItem(item.id)}>削除</button>
+        </div>
       ))}
     </main>
   )
