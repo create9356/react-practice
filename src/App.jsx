@@ -1,0 +1,45 @@
+import { useState, useEffect } from 'react'
+
+function App() {
+  const [text, setText] = useState('')
+  const [items, setItems] = useState(() =>
+    JSON.parse(localStorage.getItem('items')) ?? []
+  )
+
+  useEffect(() => {
+    localStorage.setItem('items', JSON.stringify(items))
+  }, [items])
+  function addItem(e) {
+    e.preventDefault()
+    if (text.trim() === '') return
+    setItems([...items, { id: crypto.randomUUID(), name: text, done: false }])
+    setText('')
+  }
+
+  function toggle(id) {
+    setItems(items.map((item) =>
+      item.id === id ? { ...item, done: !item.done } : item
+    ))
+  }
+
+  const remaining = items.filter((item) => !item.done).length
+
+  return (
+    <main>
+      <h1>バナー制作チェックリスト</h1>
+      <form onSubmit={addItem}>
+        <input value={text} onChange={(e) => setText(e.target.value)} />
+        <button>追加</button>
+      </form>
+      <p>残り {remaining} 件</p>
+      {items.map((item) => (
+        <label key={item.id} style={{ display: 'block' }}>
+          <input type="checkbox" checked={item.done} onChange={() => toggle(item.id)} />
+          {item.name}
+        </label>
+      ))}
+    </main>
+  )
+}
+
+export default App
