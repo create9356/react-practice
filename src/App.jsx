@@ -26,6 +26,9 @@ function App() {
   function removeItem(id) {
     setItems(items.filter((item) => item.id !== id))
   }
+    function removeAll() {
+    setItems([])
+  }
 
   const remaining = items.filter((item) => !item.done).length
 
@@ -37,6 +40,7 @@ function App() {
         <button>追加</button>
       </form>
       <p>残り {remaining} 件</p>
+      <button onClick={removeAll}>全て削除</button>
       {items.map((item) => (
         <div key={item.id}>
           <label>
